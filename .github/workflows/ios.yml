@@ -29,7 +29,7 @@ jobs:
           xcrun simctl privacy $ID grant location $B || true
           for l in ar en; do
             xcrun simctl launch --terminate-running-process $ID $B -AppleLanguages "($l)" -AppleLocale ${l}_EG
-            sleep 12; xcrun simctl io $ID screenshot --type=jpeg res/$l.jpg
+            sleep 30; xcrun simctl io $ID screenshot --type=jpeg res/$l.jpg
           done
       - name: Keep the results
         if: always()
