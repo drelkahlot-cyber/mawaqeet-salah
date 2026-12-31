@@ -160,7 +160,7 @@ main.in>.top{animation:blr .7s var(--e) backwards}@keyframes blr{from{opacity:0;
 #aur{opacity:.55}#aur i{animation:none!important}#list li.next::after,.score::after{display:none}#list li.next,.score,.pri,#pill{background:var(--on)}#pill{background:color-mix(in srgb,var(--on) 12%,transparent)}
 .tiles a{background:var(--card);border-color:transparent}#tabs{background:color-mix(in srgb,var(--card) 90%,transparent)}main>section,#list,#todo,.tiles a,.dh,.lnk{box-shadow:0 1px 2px light-dark(#10242f12,#0000)}
 /* The printed mushaf: black text below, tajweed colours in a second layer above it, so a letter can never go missing */
-#qX{font-family:Hafs,"Amiri Quran",serif;direction:rtl}#qX :is(.en,.tfs){font-family:"Cairo",Tahoma,sans-serif}#qX .mus{position:relative;font-family:inherit;line-height:2.1}#qX .ov{position:absolute;inset:0;color:transparent;pointer-events:none;-webkit-user-select:none;user-select:none}
+#qX{font-family:Hafs,"Amiri Quran",serif;direction:rtl}#qX :is(.en,.tfs){font-family:"Cairo",Tahoma,sans-serif}#qX .mus{position:relative;font-family:inherit;line-height:2.1}#qX .ov{position:absolute;inset:0;padding:inherit;color:transparent;pointer-events:none;-webkit-user-select:none;user-select:none}
 #qX.pr{background:var(--card);border-radius:20px;padding:12px 10px;margin:12px -8px 0;touch-action:pan-y pinch-zoom}#qX.pr .mus{margin:0;white-space:nowrap;text-align:start;text-align-last:auto;line-height:var(--lh,2.08)}#qX.pr .mus.c{text-align:center}
 #qX .sura{font:400 24px/1.5 Hafs,serif;margin:6px 0;padding:5px;border-radius:10px;box-shadow:inset 0 0 0 3px var(--card),inset 0 0 0 4px color-mix(in srgb,var(--on) 45%,transparent);background:color-mix(in srgb,var(--on) 9%,var(--card))}
 ::highlight(tja){color:light-dark(#b3003c,#ff7d9c)}::highlight(tjb){color:light-dark(#d6247f,#ff8fc8)}::highlight(tjc){color:light-dark(#c96100,#ffab5e)}::highlight(tjd){color:light-dark(#957000,#e8c65a)}::highlight(tje){color:light-dark(#0b8a45,#6fdc9c)}::highlight(tjf){color:light-dark(#1670c4,#7fc0ff)}::highlight(tjg){color:light-dark(#8b979d,#8296a0)}
@@ -673,7 +673,7 @@ function qdraw(n){
   qpage=n;if(S.qp!==n){S.qp=n;save()}
   const pr=qprint(),X=$('qX');let[s,a]=QD.P[n-1];const e=QD.P[n]||[115,1],s0=s,a0=a,seen=new Set();let h='',ps=[];const jobs=[];
   // A block is one printed line, or one paragraph in the large-text view. ps holds [sura, ayah, text, offset in the ayah].
-  const flush=()=>{if(!ps.length)return;const t=ps.map(x=>x[2]).join(' ');h+=`<div class="mus${pr&&(n<3||ps[ps.length-1][1]===QD.T[ps[ps.length-1][0]-1].length&&/[٠-٩]$/.test(t))?' z':''}"${pr?'':` style="font-size:${S.qz}px"`}>${ps.map(x=>`<span data-v="${x[0]}-${x[1]}" class="${qhl===x[0]+':'+x[1]?'hl':''}">${x[2]}</span>`).join(' ')}${S.tj!==0&&TJok?`<div class="ov" aria-hidden="true">${t}</div>`:''}</div>`;jobs.push(ps);ps=[]};
+  const flush=()=>{if(!ps.length)return;const t=ps.map(x=>x[2]).join(' ');h+=`<div class="mus${pr&&(n<3||ps[ps.length-1][1]===QD.T[ps[ps.length-1][0]-1].length&&/[٠-٩]$/.test(t))?' z':''}"${pr?'':` style="font-size:${S.qz}px"`}>${ps.map(x=>`<span data-v="${x[0]}-${x[1]}" class="${qhl===x[0]+':'+x[1]?'hl':''}">${x[2]}</span>`).join(' ')}${S.tj!==0&&TJok?`<div class="ov" aria-hidden="true">${ps.map(x=>`<span>${x[2]}</span>`).join(' ')}</div>`:''}</div>`;jobs.push(ps);ps=[]};
   const head=s=>{h+=`<h3 class="sura">سُورَةُ ${QD.N[s-1][2]||QD.N[s-1][0]}</h3>`},bas=s=>{if(s!==1&&s!==9){h+=`<div class="mus bas c"${pr?'':` style="font-size:${S.qz}px"`}>${MU.T[0][0].replace(/[\s\d٠-٩]+$/,'')}</div>`;jobs.push(0)}};
   while(s<e[0]||s===e[0]&&a<e[1]){seen.add(s);
     if(a===1){flush();const u=pr?MU.H[s-1]:0;if(!u)head(s);if(u<2)bas(s)}
@@ -683,8 +683,8 @@ function qdraw(n){
     if(++a>QD.T[s-1].length){s++;a=1}}
   flush();if(pr&&a===1&&s<115&&MU.H[s-1]){head(s);if(MU.H[s-1]>1)bas(s)}
   X.className=pr?'pr':'';X.innerHTML=h;
-  if(TJok){for(const x of TJ)CSS.highlights.delete('tj'+x[0]);if(S.tj!==0){const H={};X.querySelectorAll('.mus').forEach((m,i)=>{if(!jobs[i])return;const tn=m.lastElementChild.firstChild;let b=0;
-    for(const[s,a,t,o]of jobs[i]){for(const[c,x,l]of tjOf(s,a))if(x>=o&&x<o+t.length){const g=new Range();g.setStart(tn,b+x-o);g.setEnd(tn,b+x-o+l);(H[c]??=new Highlight()).add(g)}b+=t.length+1}});for(const c in H)CSS.highlights.set('tj'+c,H[c])}}
+  if(TJok){for(const x of TJ)CSS.highlights.delete('tj'+x[0]);if(S.tj!==0){const H={};X.querySelectorAll('.mus').forEach((m,i)=>{if(!jobs[i])return;const L=m.lastElementChild.children;
+    jobs[i].forEach(([s,a,t,o],k)=>{const tn=L[k].firstChild;for(const[c,x,l]of tjOf(s,a))if(x>=o&&x<o+t.length){const g=new Range();g.setStart(tn,x-o);g.setEnd(tn,x-o+l);(H[c]??=new Highlight()).add(g)}})});for(const c in H)CSS.highlights.set('tj'+c,H[c])}}
   qfit();
   $('qT').textContent=[...seen].map(x=>QD.N[x-1][0]).join(EN?', ':'، ');$('qI').textContent=_t("الجزء ","Juz ")+num(juzOf(s0,a0))+_t("، صفحة ",", page ")+num(n);
   $('qPm').setAttribute('aria-pressed',pr);$('qTj').hidden=!TJok;$('qTj').setAttribute('aria-pressed',S.tj!==0);$('qLg').hidden=!TJok||S.tj===0;
