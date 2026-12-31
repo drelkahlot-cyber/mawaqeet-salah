@@ -747,7 +747,6 @@ $('qTf').onclick=async()=>{S.tf=S.tf?0:1;if(S.tf)try{await loadT()}catch{S.tf=0;
 $('qTr').hidden=!EN;$('qTr').onclick=()=>{S.tr=S.tr?0:1;save();qhl='';qdraw(qpage)};
 $('qSt').onclick=()=>{const o=$('qOpt');o.hidden=!o.hidden;$('qSt').setAttribute('aria-expanded',!o.hidden)};
 $('qPm').onclick=()=>{if(qprint())S.qf=1;else{S.qf=0;S.tf=0;S.tr=0}save();qdraw(qpage)};$('qTj').onclick=()=>{S.tj=S.tj===0?1:0;save();qdraw(qpage)};
-{let x0,y0;$('qX').addEventListener('touchstart',e=>{x0=e.touches.length===1?e.touches[0].clientX:null;y0=e.touches[0].clientY},{passive:true});$('qX').addEventListener('touchend',e=>{if(x0==null)return;const c=e.changedTouches[0],dx=c.clientX-x0;if(Math.abs(dx)>70&&Math.abs(dx)>2*Math.abs(c.clientY-y0))qto(qpage+(dx>0?1:-1))},{passive:true})}
 const qto=n=>{if(n<1||n>604)return;qhl='';location.replace('#quran/'+n)};
 $('qGo').onclick=()=>{qhl='';location.hash='#quran/'+S.qp};
 $('qB').onclick=()=>{location.hash='#quran'};
@@ -946,5 +945,6 @@ N?.lang?.(EN?'en':'ar');picks();adjUI();sndUI();tas();tick();route();if(N){ticks
 locUI();if(S.city!=='auto')askN();else if(N||S.fix)locate();setInterval(tick,1000);
 }
 </script>
+<script src="motion.js"></script>
 </body>
 </html>
