@@ -21,6 +21,7 @@ jobs:
           xcrun simctl boot $ID && xcrun simctl bootstatus $ID
           xcodebuild test -project ios/Mawaqeet.xcodeproj -scheme Mawaqeet -destination "id=$ID" -derivedDataPath out CODE_SIGN_IDENTITY=- 2>&1 | tee full.log | grep -E "error|warning: |Test Case|TEST|BUILD|XCTAssert" | tee res/log.txt
       - name: Pictures
+        if: success() || failure()
         run: |
           APP=out/Build/Products/Debug-iphonesimulator/Mawaqeet.app; B=com.salah.mawaqeet
           xcrun simctl uninstall $ID $B; xcrun simctl install $ID $APP
