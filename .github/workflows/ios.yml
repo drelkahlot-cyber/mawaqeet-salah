@@ -1,0 +1,38 @@
+# Builds the iPhone app for the simulator, tests it and takes pictures. Needs no Apple account. The results go to the ios-results branch.
+name: iPhone app
+on:
+  workflow_dispatch:
+  push: {branches: [main], paths: [ios-app.zip]}
+permissions: {contents: write}
+jobs:
+  build:
+    runs-on: macos-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Prepare
+        run: unzip -q ios-app.zip && mkdir res && brew install xcodegen && cd ios && xcodegen
+      - name: Build and test
+        run: |
+          set -o pipefail
+          ID=$(xcrun simctl list devices available -j | python3 -c "import json,sys;print([d['udid'] for v in json.load(sys.stdin)['devices'].values() for d in v if 'iPhone' in d['name']][-1])")
+          echo "ID=$ID" >> $GITHUB_ENV
+          xcodebuild -version | tee res/version.txt
+          xcrun simctl boot $ID && xcrun simctl bootstatus $ID
+          xcodebuild test -project ios/Mawaqeet.xcodeproj -scheme Mawaqeet -destination "id=$ID" -derivedDataPath out CODE_SIGN_IDENTITY=- 2>&1 | tee full.log | grep -E "error|warning: |Test Case|TEST|BUILD|XCTAssert" | tee res/log.txt
+      - name: Pictures
+        run: |
+          APP=out/Build/Products/Debug-iphonesimulator/Mawaqeet.app; B=com.salah.mawaqeet
+          xcrun simctl uninstall $ID $B; xcrun simctl install $ID $APP
+          xcrun simctl location $ID set 30.0444,31.2357 || true
+          xcrun simctl privacy $ID grant location $B || true
+          for l in ar en; do
+            xcrun simctl launch --terminate-running-process $ID $B -AppleLanguages "($l)" -AppleLocale ${l}_EG
+            sleep 12; xcrun simctl io $ID screenshot --type=jpeg res/$l.jpg
+          done
+      - name: Keep the results
+        if: always()
+        run: |
+          tail -c 20000 full.log > res/tail.txt || true
+          cd res && git init -q -b ios-results && git add . && git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "Results" 
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" ios-results
