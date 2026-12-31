@@ -1,5 +1,5 @@
-// Opens without internet after the first visit. 22f5f82193 is filled in by build.sh.
-const C='salah-22f5f82193',FILES=['./','quran.js','quran-en.js','tafsir.js','manifest.webmanifest','icon-192.png','icon-512.png','icon-180.png'];
+// Opens without internet after the first visit. 697422daf8 is filled in by build.sh.
+const C='salah-697422daf8',FILES=['./','quran.js','quran-en.js','tafsir.js','mushaf.js','manifest.webmanifest','icon-192.png','icon-512.png','icon-180.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(FILES.map(f=>new Request(f,{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('salah-')&&x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{
