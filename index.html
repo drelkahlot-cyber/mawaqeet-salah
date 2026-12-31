@@ -212,6 +212,8 @@ main.in>.top{animation:blr .7s var(--e) backwards}@keyframes blr{from{opacity:0;
     <p class="note">المتابعة متسجلة على جهازك بس.</p>
   </section>
 
+  <section id="wkS" hidden></section>
+
   <section>
     <h2>تنبيه وقت الصلاة</h2>
     <button id="snd" aria-pressed="false"></button>
@@ -367,7 +369,7 @@ const METHODS={egypt:[_t("الهيئة المصرية العامة للمساح�
 const TZM={egypt:'Africa/Cairo Africa/Khartoum Africa/Tripoli Asia/Beirut Asia/Damascus',makkah:'Asia/Riyadh Asia/Aden',morocco:'Africa/Casablanca Africa/El_Aaiun',algeria:'Africa/Algiers',tunisia:'Africa/Tunis',turkey:'Europe/Istanbul Asia/Istanbul Turkey',kuwait:'Asia/Kuwait',qatar:'Asia/Qatar',dubai:'Asia/Dubai',gulf:'Asia/Bahrain Asia/Muscat',jordan:'Asia/Amman',karachi:'Asia/Karachi Asia/Kolkata Asia/Calcutta Asia/Dhaka Asia/Kabul',asean:'Asia/Jakarta Asia/Pontianak Asia/Makassar Asia/Jayapura Asia/Kuala_Lumpur Asia/Kuching Asia/Singapore Asia/Brunei'};
 const autoM=tz=>Object.keys(TZM).find(k=>TZM[k].split(' ').includes(tz))||(/^(America|US|Canada)\/|^Pacific\/Honolulu/.test(tz)&&!/Nuuk|Godthab|Scoresby|Danmarks|Thule|Argentin|Buenos|Sao_Paulo|Bahia|Fortaleza|Recife|Belem|Manaus|Maceio|Cuiaba|Campo_Gr|Porto_V|Boa_V|Rio_Br|Araguaina|Santarem|Noronha|Bogota|Lima|Santiago|Punta|Caracas|La_Paz|Asuncion|Montevideo|Guayaquil|Guyana|Paramaribo|Cayenne/.test(tz)?'isna':'mwl');
 const NAMES=[_t("الفجر","Fajr"),_t("الشروق","Sunrise"),_t("الظهر","Dhuhr"),_t("العصر","Asr"),_t("المغرب","Maghrib"),_t("العشاء","Isha")];
-const S={v:0,fix:0,city:'auto',lat:30.0444,lng:31.2357,method:'auto',asr:1,hadj:0,adj:[0,0,0,0,0,0],snd:!!window.Native,al:[0,2,3,4,5],log:{},dh:{},tas:[0,0,0,0,0],ph:0,day:{},lang:'auto',tr:1,qg:2,qp:1,qz:26,qr:0,fr:{},me:'',rem:{m:[1,420],e:[1,30],w:[1,1260],b:[1,10],p:[1,60],d:[1,600],h:[1,180]}};
+const S={v:0,fix:0,city:'auto',lat:30.0444,lng:31.2357,method:'auto',asr:1,hadj:0,adj:[0,0,0,0,0,0],snd:!!window.Native,al:[0,2,3,4,5],log:{},dh:{},tas:[0,0,0,0,0],ph:0,day:{},lang:'auto',tr:1,qg:2,qp:1,qz:26,qr:0,fr:{},me:'',rem:{m:[1,420],e:[1,30],w:[1,1260],b:[1,10],p:[1,60],d:[1,600],h:[1,180]},wk:{a:{},l:0,r:1}};
 try{Object.assign(S,JSON.parse(localStorage.getItem('salah')||'{}'))}catch{}
 // Older versions always stored Cairo and the Egyptian method, chosen or not; both now come from the place itself.
 if(S.v<2){if(S.method==='egypt')S.method='auto';if(S.city==='القاهرة')S.city='auto';S.v=2}
@@ -843,8 +845,31 @@ const sndUI=()=>{$('snd').setAttribute('aria-pressed',S.snd);$('snd').textConten
 const N=window.Native;
 // Hand the phone a year of prayer times; it keeps the next one armed as an exact alarm.
 function sync(){if(!N)return;const a=[],now=Date.now(),p=place(),d=civil(now,p.tz);
-  if(S.snd)for(let k=0;k<366;k++){const t=times(d+k*D,p);for(const i of S.al)if(t[i]>now)a.push([t[i],label(i,d+k*D)])}
-  N.schedule(JSON.stringify(a));syncNotes();remUI()}
+  if(S.snd)for(let k=0;k<366;k++){const t=times(d+k*D,p);for(const i of S.al)if(t[i]>now&&!(N.wake&&S.wk.a[i]===0&&!peek(d+k*D).off))a.push([t[i],label(i,d+k*D)])} // an alarm at the adhan itself takes its place
+  N.schedule(JSON.stringify(a));wake();syncNotes();remUI()}
+// The alarm clock: S.wk.a holds the prayers that ring and their minutes from the adhan, l what silences it, r ring again if not ticked.
+const wkAt=(i,t,d,p)=>Math.min(t[i]+S.wk.a[i]*60000,endOf(i,t,d,p)-900000),wkLim=i=>i?[-60,60]:[-120,75];
+function wake(){if(!N?.wake)return;const a=[],now=Date.now(),p=place(),d0=civil(now,p.tz);
+  for(let k=0;k<366;k++){const d=d0+k*D,t=times(d,p),l=S.log[iso(d)]||[];if(peek(d).off)continue;
+    for(const i of FARD)if(i in S.wk.a&&!l.includes(i)){const at=wkAt(i,t,d,p);if(at>now)a.push([at,label(i,d),endOf(i,t,d,p),t[i],iso(d)+'|'+i,i])}}
+  N.wake(JSON.stringify(a.sort((x,y)=>x[0]-y[0])),S.wk.l,!!S.wk.r);wkUI()}
+const NEED={x:_t("اسمح بالمنبهات في ميعادها بالظبط","Allow alarms at the exact time"),n:_t("اسمح بالإشعارات","Allow notifications"),f:_t("اسمح بالظهور على شاشة القفل","Allow showing on the lock screen")};
+function wkUI(){const B=$('wkS');if(!N?.wake){B.hidden=true;return}B.hidden=false;const p=place(),d=todayD(),on=Object.keys(S.wk.a).length;
+  const when=i=>{const v=S.wk.a[i],now=Date.now();let k=d,t=times(k,p),at=wkAt(i,t,k,p);if(at<=now){k+=D;t=times(k,p);at=wkAt(i,t,k,p)}return(v?(v<0?_t("قبل الأذان بـ",""):_t("بعد الأذان بـ",""))+mins(Math.abs(v))+(EN?(v<0?' before':' after')+' the adhan':''):_t("مع الأذان","At the adhan"))+_t("، هيرن ",", rings at ")+clock(at,p.tz)};
+  const need=on?[...N.wakeNeeds()]:[];
+  B.innerHTML=`<h2>${_t("منبه الصلاة","Prayer alarm")}</h2><p>${_t("بيرن لحد ما ترد عليه، حتى لو الموبايل صامت.","Rings until you answer it, even when the phone is silent.")}</p>`
+   +(on&&peek(d).off?`<p>${_t("النهارده يوم عذر، فالمنبه واقف لحد بكرة.","Today is an excused day, so the alarms rest until tomorrow.")}</p>`:'')
+   +need.map(k=>`<p><button class="pri" data-n="${k}">${NEED[k]}</button></p>`).join('')
+   +FARD.map(i=>{const x=i in S.wk.a;return`<div class="card" style="padding:8px 14px"><button class="ck" style="width:100%" data-w="${i}" aria-pressed="${x}"><span>${NAMES[i]}<small>${x?when(i):_t("مقفول","Off")}</small></span></button>${x?`<div class="step"><button data-w="${i}" data-v="5">${_t("بعد كده","Later")}</button><output></output><button data-w="${i}" data-v="-5">${_t("قبل كده","Earlier")}</button></div>`:''}</div>`}).join('')
+   +(on?`<p style="margin-top:16px"><b>${_t("المنبه يسكت بإيه؟","What silences it?")}</b></p><div class="chips">${[_t("زرار واحد","One button"),_t("مسألة حساب","A sum"),_t("٣٣ تسبيحة","33 tasbihs")].map((x,l)=>`<button data-l="${l}" aria-pressed="${S.wk.l===l}">${x}</button>`).join('')}</div>`
+   +`<div class="card" style="padding:8px 14px"><button class="ck" style="width:100%" data-c="1" aria-pressed="${!!S.wk.r}"><span>${_t("اتأكد إني صلّيت","Check that I prayed")}<small>${_t("يرن تاني بعد ١٠ دقايق لو ماعلّمتش على الصلاة","Rings again after 10 minutes if the prayer is not ticked")}</small></span></button></div>`
+   +`<div class="chips"><button class="pri" data-t="1">${_t("جرّب المنبه بعد ١٠ ثواني","Test the alarm in 10 seconds")}</button><button data-s="1">${_t("غيّر الصوت","Change the sound")}</button><button data-n="b">${_t("إعدادات البطارية","Battery settings")}</button></div><p id="wkT" role="status"></p>`
+   +`<p class="note">${_t("دوس على التجربة واقفل الموبايل واستنى. لو مارنّش، افتح إعدادات البطارية وخلّي التطبيق «بدون قيود»، وفي شاومي وأوبو شغّل كمان «التشغيل التلقائي». وسيب منبه موبايلك شغال معاه كام يوم لحد ما تتأكد.","Press test, lock the phone and wait. If it stays quiet, open the battery settings and set the app to “unrestricted”; on Xiaomi and Oppo also allow “auto start”. Keep your phone’s own alarm on for a few days until you are sure.")}</p>`:'')}
+$('wkS').onclick=e=>{const b=e.target.closest('button');if(!b)return;const{w,v,l,c,t,s,n}=b.dataset,A=S.wk.a;
+  if(n){N.wakeFix(n);return}if(s){N.pickSound();return}
+  if(t){const i=+Object.keys(A)[0];N.wakeTest(label(i,todayD()),i);$('wkT').textContent=_t("هيرن بعد ١٠ ثواني. اقفل الموبايل دلوقتي.","It rings in 10 seconds. Lock the phone now.");return}
+  if(v){const[a,z]=wkLim(+w);A[w]=Math.max(a,Math.min(z,A[w]+ +v))}else if(w){if(w in A){delete A[w];N.wakeOff(+w)}else{A[w]=0;if(!N.canNotify())N.askNotify()}}else if(l)S.wk.l=+l;else if(c)S.wk.r=S.wk.r?0:1;
+  save();sync();const q=w?`[data-w="${w}"]`+(v?`[data-v="${v}"]`:''):l?`[data-l="${l}"]`:'[data-c]';document.querySelector('#wkS '+q)?.focus({preventScroll:true})};
 // Reminders: [on, minutes]. Morning and wird are clock times; evening counts from Asr.
 const REM={m:[_t("أذكار الصباح","Morning adhkar"),240,690],e:[_t("أذكار المساء","Evening adhkar"),0,180],w:[_t("ورد القرآن","Daily Quran"),0,1425],b:[_t("تنبيه قبل الصلاة","Before each prayer"),5,60],p:[_t("لو نسيت تعلّم على صلاة","A prayer you have not ticked"),30,120],d:[_t("آية أو حديث كل يوم","A verse or hadith every day"),0,1425],h:[_t("ورد خفيف: آية أو استغفار أو تسبيحة","Light wird: a verse, istighfar or tasbih"),60,360]};
 // Reminder texts: [advice, verse or hadith word for word, source, advice (en), meaning (en), Quran reference (en)]. P any prayer, F/A/I also for Fajr, Asr, Isha; D the daily message.
@@ -900,7 +925,7 @@ if(N){
   $('webNote').hidden=true;
   $('which').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;S.al=S.al.includes(i)?S.al.filter(x=>x!==i):[...S.al,i].sort();save();natUI();sync()};S.rem={m:[1,420],e:[1,30],w:[1,1260],b:[1,10],p:[1,60],d:[1,600],h:[1,180],...S.rem};
   $('pick').onclick=()=>N.pickSound();$('clr').onclick=()=>N.clearSound();$('try').onclick=()=>N.test(_t("تجربة","test"));$('permB').onclick=()=>N.openSettings();
-  window.nativeChanged=()=>{ticks();natUI();remUI();fromNote();if(N.hasLoc())locate();key='';tick()};
+  window.nativeChanged=()=>{ticks();natUI();wkUI();remUI();fromNote();if(N.hasLoc())locate();key='';tick()};
   let rot=0;
   window.nativeHeading=g=>{rot+=mod(-g-rot+180,360)-180;$('dial').setAttribute('transform',`rotate(${rot})`);
     const df=mod(qib-g+180,360)-180;$('degT').textContent=Math.abs(df)<4?_t("انت ناحية القبلة بالظبط","You are facing the qibla"):_t("لف ","Turn ")+(df>0?_t("يمين ","right "):_t("شمال ","left "))+num(Math.abs(Math.round(df)))+'°'};
