@@ -1,5 +1,5 @@
-// Opens without internet after the first visit. 5add61764b is filled in by build.sh.
-const C='salah-5add61764b',FILES=['./','quran.js','quran-en.js','tafsir.js','names.js','mushaf.js','motion.js','manifest.webmanifest','icon-192.png','icon-512.png','icon-180.png'];
+// Opens without internet after the first visit. d7776ae3a0 is filled in by build.sh.
+const C='salah-d7776ae3a0',FILES=['./','quran.js','quran-en.js','tafsir.js','names.js','mushaf.js','motion.js','manifest.webmanifest','icon-192.png','icon-512.png','icon-180.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(FILES.map(f=>new Request(f,{cache:'reload'})))).then(()=>self.skipWaiting())));
 // After an update, pages still showing the old version reload once, so the new one shows on the first visit.
 self.addEventListener('activate',e=>e.waitUntil((async()=>{const old=(await caches.keys()).filter(x=>x.startsWith('salah-')&&x!==C);await Promise.all(old.map(x=>caches.delete(x)));await self.clients.claim();
