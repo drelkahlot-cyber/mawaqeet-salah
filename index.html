@@ -2,10 +2,12 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-gZDh8t+nHYo/itHKfa9yzf4EpamhQ2jCLUyoEmIJXOI=' 'sha256-6YtJOK/rpQtUcd8b/GNgAjejBP6F2auiA13Bx79hsas='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src data: https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' data: blob: https://cdn.islamic.network; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
 <title>حياة المسلم</title>
 <meta name="claude:search" content="تطبيق حياة المسلم (Muslim Life): مواقيت الصلاة للموبايل بالعربي. يعرض الصلاة القادمة بعد تنازلي ومواعيد اليوم والشهر، والقرآن الكريم كامل بالفهرس والبحث، والأذكار اليومية بأحاديثها الصحيحة وقائمة عبادات يومية وتحدي رمضان ومسابقة عائلية والتسبيح ومتابعة الصلوات والقبلة والمناسبات الهجرية وأسماء الله الحسنى، مع اختيار المدينة وطريقة الحساب. مشهد سماء ومسجد يتغير لونه مع الوقت. Prayer times app, adhan clock, salah timetable, imsakiya, qibla, adhkar, tasbih counter, prayer tracker, Hijri calendar.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400..800&family=Amiri+Quran&display=swap" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400..800&family=Amiri+Quran&display=swap" media="print" id="gf">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#f3f6f7,#0c1a24);--ink:light-dark(#10242f,#eef4f5);--soft:light-dark(#4d626d,#a9bcc4);--line:light-dark(#d5dfe2,#26404f);--on:light-dark(#0d5c63,#8fdcd6);--onink:light-dark(#ffffff,#08222a);--card:light-dark(#ffffff,#132733)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -385,6 +387,7 @@ const S={v:0,fix:0,city:'auto',lat:30.0444,lng:31.2357,method:'auto',asr:1,hadj:
 try{Object.assign(S,JSON.parse(localStorage.getItem('salah')||'{}'))}catch{}
 // Older versions always stored Cairo and the Egyptian method, chosen or not; both now come from the place itself.
 if(S.v<2){if(S.method==='egypt')S.method='auto';if(S.city==='القاهرة')S.city='auto';S.v=2}
+{const f=$('gf'),on=()=>{f.media='all'};if(f)f.sheet?on():f.addEventListener('load',on)}
 const save=()=>{try{localStorage.setItem('salah',JSON.stringify(S))}catch{}};
 const flat=CITIES.flatMap(g=>g[1]);
 const devTz=()=>Intl.DateTimeFormat().resolvedOptions().timeZone;
@@ -569,6 +572,7 @@ function daily(){
   const w=won();$('badges').innerHTML=BADGES.map(b=>`<li class="${w.includes(b[0])?'on':''}">${b[0]}<small>${w.includes(b[0])?_t("أخدته","Earned"):b[1]}</small></li>`).join('');
   $('tiles').innerHTML=[['#quran/'+S.qp,_t("كمّل المصحف","Continue the Quran"),_t("صفحة ","page ")+num(S.qp)],['#daily',_t("يومك","Your day"),num(pts(t))+_t(" نقطة"," points")],['#adhkar',_t("الأذكار","Adhkar"),_t("لكل موقف ذكر","For every moment")],['#qibla',_t("القبلة","Qibla"),num(Math.round(qib))+_t("° من الشمال","° from north")],['#zakat',_t("الزكاة","Zakat"),_t("احسب زكاة مالك بسهولة","Work out your zakat easily")]].map((x,i)=>`<a href="${x[0]}" style="--c:light-dark(${TPIC[i][1]},${TPIC[i][2]})">${i3(TPIC[i][0])}<span>${x[1]}<small>${x[2]}</small></span></a>`).join('');
   board()}
+const DAYMAX=205; // the most pts() can give in one day
 const season=()=>{const h=hijriOf(todayD());return h.y+'-'+h.m};
 function mine(){const t=todayD(),n=hijriOf(t).d;let a=0;for(let i=0;i<n;i++)a+=pts(t-i*D);return a}
 function board(){
@@ -587,8 +591,11 @@ async function shareTx(x){x+='\n\n• '+_t("تطبيق حياة المسلم، �
   try{if(navigator.share){await navigator.share({text:x});return}await navigator.clipboard.writeText(x);say(_t("الرسالة اتنسخت. ابعتها لهم.","Message copied. Send it to them."))}
   catch(e){if(e.name==='AbortError')return;$('dlg').innerHTML=`<h3>${_t("انسخ الرسالة دي وابعتها","Copy this message and send it")}</h3><p style="user-select:all;overflow-wrap:anywhere">${esc(x)}</p><button>${_t("تمام","OK")}</button>`;$('dlg').onclick=closeDlg;$('dlg').showModal()}}
 $('dayMsg').onclick=e=>{if(!e.target.closest('button'))return;const x=dayMsg(todayD());shareTx(x[0]+'\n'+x[1]+'\n'+x[2])};
-$('paste').oninput=e=>{const m=e.target.value.match(/MQ:([\w-]+)/);if(!m)return;
-  try{const[n,s,p]=dec(m[1]);if(typeof n!=='string'||!n.trim()||!/^\d+-\d+$/.test(s)||!Number.isFinite(p)||p<0)throw 0;const k=n.trim().slice(0,20);
+$('paste').oninput=e=>{const m=e.target.value.match(/MQ:([\w-]{1,400})(?![\w-])/);if(!m){if(/MQ:/.test(e.target.value)&&e.target.value.length>1500)e.target.value='';return}
+  try{const[n,s,p]=dec(m[1]);if(typeof n!=='string'||!n.trim()||!/^\d+-\d+$/.test(s)||!Number.isFinite(p)||p<0)throw 0;const k=n.replace(/[\p{Cc}\p{Cf}]/gu,'').trim().slice(0,20);if(!k||k in{})throw 0;
+    // Nobody can have more than a full score for every day so far (one day spare for time zones).
+    if(p>DAYMAX*(s===season()?hijriOf(todayD()).d+1:30)){say(_t("النقط دي أكتر من اللي ينفع يتجمع، فالرسالة اترفضت.","That is more points than anyone could have, so the message was refused."));e.target.value='';return}
+    if(!S.fr[k]&&Object.keys(S.fr).length>=50){say(_t("المسابقة فيها ٥٠ واحد. شيل حد الأول.","The competition already has 50 people. Remove someone first."));e.target.value='';return}
     if(k===S.me){say(_t("دي رسالتك انت. لو حد اسمه زيك، يغيّر اسمه.","This is your own message. If someone has the same name, ask them to change it."))}else{S.fr[k]={s,p:Math.round(p)};save();say(k+_t(" دخل المسابقة بـ"," joined with ")+num(p)+_t(" نقطة."," points."))}}
   catch{say(_t("الرسالة ناقصة. انسخها كلها وجرب تاني.","The message is incomplete. Copy all of it and try again."))}
   e.target.value='';board()};
