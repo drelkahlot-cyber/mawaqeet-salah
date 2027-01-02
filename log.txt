@@ -1,0 +1,15 @@
+2027-01-02 01:01:43.631 appintentsmetadataprocessor[22276:60168] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
+2027-01-02 01:02:03.283 appintentsmetadataprocessor[23196:62533] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
+Test Case '-[MawaqeetTests.AppTests testPageHandsOverItsTimes]' started.
+Test Case '-[MawaqeetTests.AppTests testPageHandsOverItsTimes]' passed (13.210 seconds).
+Test Case '-[MawaqeetTests.AppTests testPickedSoundIsConverted]' started.
+Test Case '-[MawaqeetTests.AppTests testPickedSoundIsConverted]' passed (0.133 seconds).
+Test Case '-[MawaqeetTests.AppTests testRecitationMovesToTheNextVerse]' started.
+Test Case '-[MawaqeetTests.AppTests testRecitationMovesToTheNextVerse]' passed (10.079 seconds).
+Test Case '-[MawaqeetTests.PlanTests testAdhanOnlyRemindersOnlyAndEmpty]' started.
+Test Case '-[MawaqeetTests.PlanTests testAdhanOnlyRemindersOnlyAndEmpty]' passed (0.047 seconds).
+Test Case '-[MawaqeetTests.PlanTests testFitsAndKeepsEveryAdhan]' started.
+Test Case '-[MawaqeetTests.PlanTests testFitsAndKeepsEveryAdhan]' passed (0.038 seconds).
+Test Case '-[MawaqeetTests.PlanTests testReadsThePageRows]' started.
+Test Case '-[MawaqeetTests.PlanTests testReadsThePageRows]' passed (0.003 seconds).
+** TEST SUCCEEDED **

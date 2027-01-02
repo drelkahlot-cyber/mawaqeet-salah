@@ -1,0 +1,144 @@
+alah/out/Build/Intermediates.noindex/Mawaqeet.build/Debug-iphonesimulator/MawaqeetTests.build/Objects-normal/x86_64/MawaqeetTests.swiftmodule -framework XCTest -lXCTestSwiftSupport /Users/runner/work/mawaqeet-salah/mawaqeet-salah/out/Build/Products/Debug-iphonesimulator/Mawaqeet.app/Mawaqeet.debug.dylib -Xlinker -no_adhoc_codesign -o /Users/runner/work/mawaqeet-salah/mawaqeet-salah/out/Build/Products/Debug-iphonesimulator/Mawaqeet.app/PlugIns/MawaqeetTests.xctest/MawaqeetTests
+
+CopySwiftLibs /Users/runner/work/mawaqeet-salah/mawaqeet-salah/out/Build/Products/Debug-iphonesimulator/Mawaqeet.app/PlugIns/MawaqeetTests.xctest (in target 'MawaqeetTests' from project 'Mawaqeet')
+    cd /Users/runner/work/mawaqeet-salah/mawaqeet-salah/ios
+    builtin-swiftStdLibTool --copy --verbose --sign - --scan-executable /Users/runner/work/mawaqeet-salah/mawaqeet-salah/out/Build/Products/Debug-iphonesimulator/Mawaqeet.app/PlugIns/MawaqeetTests.xctest/MawaqeetTests --scan-folder /Users/runner/work/mawaqeet-salah/mawaqeet-salah/out/Build/Products/Debug-iphonesimulator/Mawaqeet.app/PlugIns/MawaqeetTests.xctest/Frameworks --scan-folder /Users/runner/work/mawaqeet-salah/mawaqeet-salah/out/Build/Products/Debug-iphonesimulator/Mawaqeet.app/PlugIns/MawaqeetTests.xctest/PlugIns --scan-folder /Users/runner/work/mawaqeet-salah/mawaqeet-salah/out/Build/Products/Debug-iphonesimulator/Mawaqeet.app/PlugIns/MawaqeetTests.xctest/SystemExtensions --scan-folder /Users/runner/work/mawaqeet-salah/mawaqeet-salah/out/Build/Products/Debug-iphonesimulator/Mawaqeet.app/PlugIns/MawaqeetTests.xctest/Extensions --platform iphonesimulator --toolchain /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /Users/runner/work/mawaqeet-salah/mawaqeet-salah/out/Build/Products/Debug-iphonesimulator/Mawaqeet.app/PlugIns/MawaqeetTests.xctest/Frameworks --strip-bitcode --scan-executable /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libXCTestSwiftSupport.dylib --strip-bitcode-tool /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /Users/runner/work/mawaqeet-salah/mawaqeet-salah/out/Build/Intermediates.noindex/Mawaqeet.build/Debug-iphonesimulator/MawaqeetTests.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os
+
+ExtractAppIntentsMetadata (in target 'MawaqeetTests' from project 'Mawaqeet')
+    cd /Users/runner/work/mawaqeet-salah/mawaqeet-salah/ios
+    /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --module-name MawaqeetTests --sdk-root /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk --xcode-version 16F6 --platform-family iOS --deployment-target 15.0 --bundle-identifier com.salah.MawaqeetTests --output /Users/runner/work/mawaqeet-salah/mawaqeet-salah/out/Build/Products/Debug-iphonesimulator/Mawaqeet.app/PlugIns/MawaqeetTests.xctest --target-triple x86_64-apple-ios15.0-simulator --binary-file /Users/runner/work/mawaqeet-salah/mawaqeet-salah/out/Build/Products/Debug-iphonesimulator/Mawaqeet.app/PlugIns/MawaqeetTests.xctest/MawaqeetTests --dependency-file /Users/runner/work/mawaqeet-salah/mawaqeet-salah/out/Build/Intermediates.noindex/Mawaqeet.build/Debug-iphonesimulator/MawaqeetTests.build/Objects-normal/x86_64/MawaqeetTests_dependency_info.dat --stringsdata-file /Users/runner/work/mawaqeet-salah/mawaqeet-salah/out/Build/Intermediates.noindex/Mawaqeet.build/Debug-iphonesimulator/MawaqeetTests.build/Objects-normal/x86_64/ExtractedAppShortcutsMetadata.stringsdata --source-file-list /Users/runner/work/mawaqeet-salah/mawaqeet-salah/out/Build/Intermediates.noindex/Mawaqeet.build/Debug-iphonesimulator/MawaqeetTests.build/Objects-normal/x86_64/MawaqeetTests.SwiftFileList --metadata-file-list /Users/runner/work/mawaqeet-salah/mawaqeet-salah/out/Build/Intermediates.noindex/Mawaqeet.build/Debug-iphonesimulator/MawaqeetTests.build/MawaqeetTests.DependencyMetadataFileList --static-metadata-file-list /Users/runner/work/mawaqeet-salah/mawaqeet-salah/out/Build/Intermediates.noindex/Mawaqeet.build/Debug-iphonesimulator/MawaqeetTests.build/MawaqeetTests.DependencyStaticMetadataFileList --swift-const-vals-list /Users/runner/work/mawaqeet-salah/mawaqeet-salah/out/Build/Intermediates.noindex/Mawaqeet.build/Debug-iphonesimulator/MawaqeetTests.build/Objects-normal/x86_64/MawaqeetTests.SwiftConstValuesFileList --compile-time-extraction --deployment-aware-processing --validate-assistant-intents --no-app-shortcuts-localization
+2027-01-02 01:02:03.277 appintentsmetadataprocessor[23196:62533] Starting appintentsmetadataprocessor export
+2027-01-02 01:02:03.283 appintentsmetadataprocessor[23196:62533] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
+
+AppIntentsSSUTraining (in target 'MawaqeetTests' from project 'Mawaqeet')
+    cd /Users/runner/work/mawaqeet-salah/mawaqeet-salah/ios
+    /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsnltrainingprocessor --infoplist-path /Users/runner/work/mawaqeet-salah/mawaqeet-salah/out/Build/Products/Debug-iphonesimulator/Mawaqeet.app/PlugIns/MawaqeetTests.xctest/Info.plist --temp-dir-path /Users/runner/work/mawaqeet-salah/mawaqeet-salah/out/Build/Intermediates.noindex/Mawaqeet.build/Debug-iphonesimulator/MawaqeetTests.build/ssu --bundle-id com.salah.MawaqeetTests --product-path /Users/runner/work/mawaqeet-salah/mawaqeet-salah/out/Build/Products/Debug-iphonesimulator/Mawaqeet.app/PlugIns/MawaqeetTests.xctest --extracted-metadata-path /Users/runner/work/mawaqeet-salah/mawaqeet-salah/out/Build/Products/Debug-iphonesimulator/Mawaqeet.app/PlugIns/MawaqeetTests.xctest/Metadata.appintents --metadata-file-list /Users/runner/work/mawaqeet-salah/mawaqeet-salah/out/Build/Intermediates.noindex/Mawaqeet.build/Debug-iphonesimulator/MawaqeetTests.build/MawaqeetTests.DependencyMetadataFileList --archive-ssu-assets
+2027-01-02 01:02:03.329 appintentsnltrainingprocessor[23197:62535] Parsing options for appintentsnltrainingprocessor
+2027-01-02 01:02:03.331 appintentsnltrainingprocessor[23197:62535] No AppShortcuts found - Skipping.
+
+CodeSign /Users/runner/work/mawaqeet-salah/mawaqeet-salah/out/Build/Products/Debug-iphonesimulator/Mawaqeet.app/PlugIns/MawaqeetTests.xctest (in target 'MawaqeetTests' from project 'Mawaqeet')
+    cd /Users/runner/work/mawaqeet-salah/mawaqeet-salah/ios
+    
+    Signing Identity:     "Sign to Run Locally"
+    
+    /usr/bin/codesign --force --sign - --timestamp\=none --generate-entitlement-der /Users/runner/work/mawaqeet-salah/mawaqeet-salah/out/Build/Products/Debug-iphonesimulator/Mawaqeet.app/PlugIns/MawaqeetTests.xctest
+
+RegisterExecutionPolicyException /Users/runner/work/mawaqeet-salah/mawaqeet-salah/out/Build/Products/Debug-iphonesimulator/Mawaqeet.app/PlugIns/MawaqeetTests.xctest (in target 'MawaqeetTests' from project 'Mawaqeet')
+    cd /Users/runner/work/mawaqeet-salah/mawaqeet-salah/ios
+    builtin-RegisterExecutionPolicyException /Users/runner/work/mawaqeet-salah/mawaqeet-salah/out/Build/Products/Debug-iphonesimulator/Mawaqeet.app/PlugIns/MawaqeetTests.xctest
+
+Touch /Users/runner/work/mawaqeet-salah/mawaqeet-salah/out/Build/Products/Debug-iphonesimulator/Mawaqeet.app/PlugIns/MawaqeetTests.xctest (in target 'MawaqeetTests' from project 'Mawaqeet')
+    cd /Users/runner/work/mawaqeet-salah/mawaqeet-salah/ios
+    /usr/bin/touch -c /Users/runner/work/mawaqeet-salah/mawaqeet-salah/out/Build/Products/Debug-iphonesimulator/Mawaqeet.app/PlugIns/MawaqeetTests.xctest
+
+CodeSign /Users/runner/work/mawaqeet-salah/mawaqeet-salah/out/Build/Products/Debug-iphonesimulator/Mawaqeet.app/Mawaqeet.debug.dylib (in target 'Mawaqeet' from project 'Mawaqeet')
+    cd /Users/runner/work/mawaqeet-salah/mawaqeet-salah/ios
+    
+    Signing Identity:     "Sign to Run Locally"
+    
+    /usr/bin/codesign --force --sign - --timestamp\=none --generate-entitlement-der /Users/runner/work/mawaqeet-salah/mawaqeet-salah/out/Build/Products/Debug-iphonesimulator/Mawaqeet.app/Mawaqeet.debug.dylib
+
+CodeSign /Users/runner/work/mawaqeet-salah/mawaqeet-salah/out/Build/Products/Debug-iphonesimulator/Mawaqeet.app/__preview.dylib (in target 'Mawaqeet' from project 'Mawaqeet')
+    cd /Users/runner/work/mawaqeet-salah/mawaqeet-salah/ios
+    
+    Signing Identity:     "Sign to Run Locally"
+    
+    /usr/bin/codesign --force --sign - --timestamp\=none --generate-entitlement-der /Users/runner/work/mawaqeet-salah/mawaqeet-salah/out/Build/Products/Debug-iphonesimulator/Mawaqeet.app/__preview.dylib
+
+CodeSign /Users/runner/work/mawaqeet-salah/mawaqeet-salah/out/Build/Products/Debug-iphonesimulator/Mawaqeet.app (in target 'Mawaqeet' from project 'Mawaqeet')
+    cd /Users/runner/work/mawaqeet-salah/mawaqeet-salah/ios
+    
+    Signing Identity:     "Sign to Run Locally"
+    
+    /usr/bin/codesign --force --sign - --timestamp\=none --generate-entitlement-der /Users/runner/work/mawaqeet-salah/mawaqeet-salah/out/Build/Products/Debug-iphonesimulator/Mawaqeet.app
+
+RegisterExecutionPolicyException /Users/runner/work/mawaqeet-salah/mawaqeet-salah/out/Build/Products/Debug-iphonesimulator/Mawaqeet.app (in target 'Mawaqeet' from project 'Mawaqeet')
+    cd /Users/runner/work/mawaqeet-salah/mawaqeet-salah/ios
+    builtin-RegisterExecutionPolicyException /Users/runner/work/mawaqeet-salah/mawaqeet-salah/out/Build/Products/Debug-iphonesimulator/Mawaqeet.app
+
+Validate /Users/runner/work/mawaqeet-salah/mawaqeet-salah/out/Build/Products/Debug-iphonesimulator/Mawaqeet.app (in target 'Mawaqeet' from project 'Mawaqeet')
+    cd /Users/runner/work/mawaqeet-salah/mawaqeet-salah/ios
+    builtin-validationUtility /Users/runner/work/mawaqeet-salah/mawaqeet-salah/out/Build/Products/Debug-iphonesimulator/Mawaqeet.app -infoplist-subpath Info.plist
+
+Touch /Users/runner/work/mawaqeet-salah/mawaqeet-salah/out/Build/Products/Debug-iphonesimulator/Mawaqeet.app (in target 'Mawaqeet' from project 'Mawaqeet')
+    cd /Users/runner/work/mawaqeet-salah/mawaqeet-salah/ios
+    /usr/bin/touch -c /Users/runner/work/mawaqeet-salah/mawaqeet-salah/out/Build/Products/Debug-iphonesimulator/Mawaqeet.app
+
+2027-01-02 01:04:29.080981+0000 Mawaqeet[26981:72390] [SceneConfiguration] Info.plist contained no UIScene configuration dictionary (looking for configuration named "main")
+2027-01-02 01:04:31.217329+0000 Mawaqeet[26981:73643] [default] Failed to resolve host network app id to config: bundleID: com.apple.WebKit.Networking instance ID: Optional([_EXExtensionInstanceIdentifier: BD566D80-69B5-4CB6-9423-2FE3D13B16EE])
+2027-01-02 01:04:31.636925+0000 Mawaqeet[26981:72390] [ResourceLoadStatistics] Failed to request storage access quirks from WebPrivacy.
+2027-01-02 01:04:31.637781+0000 Mawaqeet[26981:72390] [ResourceLoadStatistics] Failed to request storage access user agent string quirks from WebPrivacy.
+2027-01-02 01:04:31.638099+0000 Mawaqeet[26981:72390] [ResourceLoadStatistics] Failed to request known fingerprinting scripts from WebPrivacy: Error Domain=WebPrivacyErrorDomain Code=1001 "List data not found" UserInfo={NSLocalizedDescription=List data not found}
+2027-01-02 01:04:31.801436+0000 Mawaqeet[26981:72390] [Process] WebContent process (0x1100ac0c0) took 2.298667 seconds to launch
+2027-01-02 01:04:33.093291+0000 Mawaqeet[26981:72390] [Process] GPU process (0x1101041e0) took 3.380543 seconds to launch
+2027-01-02 01:04:36.403814+0000 Mawaqeet[26981:72390] [Process] 0x1100ac0c0 - [PID=27419] WebProcessProxy::didBecomeUnresponsive:
+2027-01-02 01:04:36.404105+0000 Mawaqeet[26981:72390] [Process] 0x10a030a20 - [pageProxyID=7, webPageID=8, PID=27419] WebPageProxy::processDidBecomeUnresponsive:
+2027-01-02 01:04:36.465175+0000 Mawaqeet[26981:72390] [Process] Networking process (0x110144100) took 5.312205 seconds to launch
+Test Suite 'All tests' started at 2027-01-02 01:04:36.508.
+Test Suite 'MawaqeetTests.xctest' started at 2027-01-02 01:04:36.532.
+Test Suite 'AppTests' started at 2027-01-02 01:04:36.534.
+Test Case '-[MawaqeetTests.AppTests testPageHandsOverItsTimes]' started.
+2027-01-02 01:04:39.385087+0000 Mawaqeet[26981:72390] [ResourceLoadStatistics] Failed to request query parameters from WebPrivacy.
+2027-01-02 01:04:41.591953+0000 Mawaqeet[26981:74054] [ResourceLoadStatistics] WebContent[27419] Unable to hide query parameters from script (missing data)
+2027-01-02 01:04:41.610101+0000 Mawaqeet[26981:72390] [ResourceLoadStatistics] Failed to request allowed query parameters from WebPrivacy.
+2027-01-02 01:04:42.422677+0000 Mawaqeet[26981:74054] [com.apple.WebKit.WebContent] WebContent[27419] makeImagePlus:3798: *** ERROR: 'WEBP'-_reader->initImage[0] failed err=-50
+2027-01-02 01:04:42.426171+0000 Mawaqeet[26981:74054] [com.apple.WebKit.WebContent] WebContent[27419] makeImagePlus:3798: *** ERROR: 'WEBP'-_reader->initImage[0] failed err=-50
+2027-01-02 01:04:42.427500+0000 Mawaqeet[26981:74054] [com.apple.WebKit.WebContent] WebContent[27419] makeImagePlus:3798: *** ERROR: 'WEBP'-_reader->initImage[0] failed err=-50
+2027-01-02 01:04:42.428887+0000 Mawaqeet[26981:74054] [com.apple.WebKit.WebContent] WebContent[27419] makeImagePlus:3798: *** ERROR: 'WEBP'-_reader->initImage[0] failed err=-50
+2027-01-02 01:04:42.429976+0000 Mawaqeet[26981:74054] [com.apple.WebKit.WebContent] WebContent[27419] makeImagePlus:3798: *** ERROR: 'WEBP'-_reader->initImage[0] failed err=-50
+2027-01-02 01:04:42.443285+0000 Mawaqeet[26981:74054] [com.apple.WebKit.WebContent] WebContent[27419] makeImagePlus:3798: *** ERROR: 'WEBP'-_reader->initImage[0] failed err=-50
+2027-01-02 01:04:42.443936+0000 Mawaqeet[26981:74054] [com.apple.WebKit.WebContent] WebContent[27419] makeImagePlus:3798: *** ERROR: 'WEBP'-_reader->initImage[0] failed err=-50
+2027-01-02 01:04:42.444267+0000 Mawaqeet[26981:74054] [com.apple.WebKit.WebContent] WebContent[27419] makeImagePlus:3798: *** ERROR: 'WEBP'-_reader->initImage[0] failed err=-50
+2027-01-02 01:04:42.444539+0000 Mawaqeet[26981:74054] [com.apple.WebKit.WebContent] WebContent[27419] makeImagePlus:3798: *** ERROR: 'WEBP'-_reader->initImage[0] failed err=-50
+2027-01-02 01:04:42.444991+0000 Mawaqeet[26981:74054] [com.apple.WebKit.WebContent] WebContent[27419] makeImagePlus:3798: *** ERROR: 'WEBP'-_reader->initImage[0] failed err=-50
+2027-01-02 01:04:42.445846+0000 Mawaqeet[26981:74054] [com.apple.WebKit.WebContent] WebContent[27419] makeImagePlus:3798: *** ERROR: 'WEBP'-_reader->initImage[0] failed err=-50
+2027-01-02 01:04:47.999678+0000 Mawaqeet[26981:74054] [com.apple.WebKit.WebContent] WebContent[27419] makeImagePlus:3798: *** ERROR: 'WEBP'-_reader->initImage[0] failed err=-50
+2027-01-02 01:04:48.000044+0000 Mawaqeet[26981:74054] [com.apple.WebKit.WebContent] WebContent[27419] makeImagePlus:3798: *** ERROR: 'WEBP'-_reader->initImage[0] failed err=-50
+2027-01-02 01:04:48.504148+0000 Mawaqeet[26981:72390] [ResourceLoadStatistics] Failed to request restricted opener domains from WebPrivacy
+Test Case '-[MawaqeetTests.AppTests testPageHandsOverItsTimes]' passed (13.210 seconds).
+Test Case '-[MawaqeetTests.AppTests testPickedSoundIsConverted]' started.
+Test Case '-[MawaqeetTests.AppTests testPickedSoundIsConverted]' passed (0.133 seconds).
+Test Case '-[MawaqeetTests.AppTests testRecitationMovesToTheNextVerse]' started.
+2027-01-02 01:04:49.989937+0000 Mawaqeet[26981:72390] [plugin] AddInstanceForFactory: No factory registered for id <CFUUID 0x6000005e4de0> F8BB1C28-BAE8-11D6-9C31-00039315CD46
+2027-01-02 01:04:51.286359+0000 Mawaqeet[26981:74487] [connection] nw_socket_set_connection_idle [C1.1.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2027-01-02 01:04:51.472194+0000 Mawaqeet[26981:74487] [connection] nw_socket_set_connection_idle [C1.1.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2027-01-02 01:04:52.765276+0000 Mawaqeet[26981:72390] [AQ]        LoudnessManager.mm:1755  ReadPListFile: unable to open stream for LoudnessManager plist
+2027-01-02 01:04:52.765862+0000 Mawaqeet[26981:72390] [AQ]        LoudnessManager.mm:1261  GetHardwarePlatformKey: cannot get acoustic ID
+2027-01-02 01:04:52.768434+0000 Mawaqeet[26981:72390] [AQ]        LoudnessManager.mm:1215  IsHardwareSupported: no plist loaded, returning false
+2027-01-02 01:04:52.769844+0000 Mawaqeet[26981:72390] [AQ]        LoudnessManager.mm:1215  IsHardwareSupported: no plist loaded, returning false
+2027-01-02 01:04:52.839687+0000 Mawaqeet[26981:74481] [connection] nw_socket_set_connection_idle [C1.1.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2027-01-02 01:04:53.530927+0000 Mawaqeet[26981:73592] [connection] nw_socket_set_connection_idle [C1.1.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2027-01-02 01:04:56.919072+0000 Mawaqeet[26981:74451] [AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2027-01-02 01:04:57.283642+0000 Mawaqeet[26981:74451] [AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2027-01-02 01:04:57.291311+0000 Mawaqeet[26981:74451] [AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2027-01-02 01:04:57.291890+0000 Mawaqeet[26981:74451] [AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2027-01-02 01:04:59.109802+0000 Mawaqeet[26981:72390] [AQ]        LoudnessManager.mm:1215  IsHardwareSupported: no plist loaded, returning false
+2027-01-02 01:04:59.110611+0000 Mawaqeet[26981:72390] [AQ]        LoudnessManager.mm:1215  IsHardwareSupported: no plist loaded, returning false
+2027-01-02 01:04:59.142906+0000 Mawaqeet[26981:73591] [connection] nw_socket_set_connection_idle [C1.1.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2027-01-02 01:04:59.251685+0000 Mawaqeet[26981:74481] [connection] nw_socket_set_connection_idle [C1.1.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+Test Case '-[MawaqeetTests.AppTests testRecitationMovesToTheNextVerse]' passed (10.079 seconds).
+Test Suite 'AppTests' passed at 2027-01-02 01:04:59.960.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 23.423 (23.427) seconds
+Test Suite 'PlanTests' started at 2027-01-02 01:04:59.962.
+Test Case '-[MawaqeetTests.PlanTests testAdhanOnlyRemindersOnlyAndEmpty]' started.
+Test Case '-[MawaqeetTests.PlanTests testAdhanOnlyRemindersOnlyAndEmpty]' passed (0.047 seconds).
+Test Case '-[MawaqeetTests.PlanTests testFitsAndKeepsEveryAdhan]' started.
+Test Case '-[MawaqeetTests.PlanTests testFitsAndKeepsEveryAdhan]' passed (0.038 seconds).
+Test Case '-[MawaqeetTests.PlanTests testReadsThePageRows]' started.
+Test Case '-[MawaqeetTests.PlanTests testReadsThePageRows]' passed (0.003 seconds).
+Test Suite 'PlanTests' passed at 2027-01-02 01:05:00.054.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 0.088 (0.092) seconds
+Test Suite 'MawaqeetTests.xctest' passed at 2027-01-02 01:05:00.055.
+	 Executed 6 tests, with 0 failures (0 unexpected) in 23.511 (23.523) seconds
+Test Suite 'All tests' passed at 2027-01-02 01:05:00.056.
+	 Executed 6 tests, with 0 failures (0 unexpected) in 23.511 (23.548) seconds
+2027-01-02 01:05:03.121 xcodebuild[14865:41961] [MT] IDETestOperationsObserverDebug: 177.666 elapsed -- Testing started completed.
+2027-01-02 01:05:03.121 xcodebuild[14865:41961] [MT] IDETestOperationsObserverDebug: 0.002 sec, +0.002 sec -- start
+2027-01-02 01:05:03.122 xcodebuild[14865:41961] [MT] IDETestOperationsObserverDebug: 177.666 sec, +177.664 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/mawaqeet-salah/mawaqeet-salah/out/Logs/Test/Test-Mawaqeet-2027.01.02_00-58-57-+0000.xcresult
+
+** TEST SUCCEEDED **
+
+Testing started
