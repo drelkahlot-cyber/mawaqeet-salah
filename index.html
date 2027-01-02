@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-gZDh8t+nHYo/itHKfa9yzf4EpamhQ2jCLUyoEmIJXOI=' 'sha256-RsGfurd610xvbRAbSFVgsTG6hQ6Vlg3O5ujYI7x9hNM='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src data: https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' data: blob: https://verses.quran.com https://mirrors.quranicaudio.com; connect-src 'self' https://hayat-almuslim.drelkahlot.workers.dev; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-gZDh8t+nHYo/itHKfa9yzf4EpamhQ2jCLUyoEmIJXOI=' 'sha256-LNm5nZdAC9pbAPF8YH8YAJlzgVUqCvWq4ubcMVl3JIM='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src data: https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' data: blob: https://verses.quran.com https://mirrors.quranicaudio.com; connect-src 'self' https://hayat-almuslim.drelkahlot.workers.dev; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>حياة المسلم</title>
 <meta name="claude:search" content="تطبيق حياة المسلم (Muslim Life): مواقيت الصلاة للموبايل بالعربي. يعرض الصلاة القادمة بعد تنازلي ومواعيد اليوم والشهر، والقرآن الكريم كامل بالفهرس والبحث، والأذكار اليومية بأحاديثها الصحيحة وقائمة عبادات يومية وتحدي رمضان ومسابقة عائلية والتسبيح ومتابعة الصلوات والقبلة والمناسبات الهجرية وأسماء الله الحسنى، مع اختيار المدينة وطريقة الحساب. مشهد سماء ومسجد يتغير لونه مع الوقت. Prayer times app, adhan clock, salah timetable, imsakiya, qibla, adhkar, tasbih counter, prayer tracker, Hijri calendar.">
@@ -537,6 +537,7 @@ html:root :is(#tabs,.tiles,.lnk) .i3[class]{background-image:var(--pi)!important
       <label><span>التاريخ الهجري</span><select id="hadj"><option value="-1">إنقاص يوم</option><option value="0">تقويم أم القرى</option><option value="1">زيادة يوم</option></select></label>
       <div><span class="lab">ضبط الدقائق على مسجدك</span><div id="adj"></div></div>
     </div>
+    <div id="bk" style="margin:18px 0"><span class="lab"></span><div class="chips"><button id="bkS"></button><button id="bkR"></button></div><div class="chips" id="bkQ" hidden><button id="bkY" class="pri"></button><button id="bkN"></button></div><p class="note" id="bkT" role="status"></p><input type="file" id="bkF" hidden></div>
     <div id="stB" hidden><button id="stat" aria-pressed="true"></button><p class="note">نعرف بها عدد الأجهزة في كل دولة ومرات الفتح والأقسام الأكثر استخدامًا، من دون اسمك ولا مدينتك ولا أي رقم يميز هاتفك.</p></div>
     <p class="note">المواقيت محسوبة فلكيًا على جهازك، وقد تختلف دقيقة أو دقيقتين عن أذان مسجدك.</p>
   </section>
@@ -583,6 +584,7 @@ const TZM={portugal:'Europe/Lisbon Atlantic/Madeira Atlantic/Azores',russia:'Eur
 const autoM=tz=>Object.keys(TZM).find(k=>TZM[k].split(' ').includes(tz))||(/^(America|US|Canada)\/|^Pacific\/Honolulu/.test(tz)&&!/Nuuk|Godthab|Scoresby|Danmarks|Thule|Argentin|Buenos|Sao_Paulo|Bahia|Fortaleza|Recife|Belem|Manaus|Maceio|Cuiaba|Campo_Gr|Porto_V|Boa_V|Rio_Br|Araguaina|Santarem|Noronha|Bogota|Lima|Santiago|Punta|Caracas|La_Paz|Asuncion|Montevideo|Guayaquil|Guyana|Paramaribo|Cayenne/.test(tz)?'isna':'mwl');
 const NAMES=[_t("الفجر","Fajr"),_t("الشروق","Sunrise"),_t("الظهر","Dhuhr"),_t("العصر","Asr"),_t("المغرب","Maghrib"),_t("العشاء","Isha")];
 const S={v:0,fix:0,city:'auto',lat:30.0444,lng:31.2357,method:'auto',asr:'auto',hadj:0,adj:[0,0,0,0,0,0],snd:!!window.Native,al:[0,2,3,4,5],log:{},dh:{},tas:[0,0,0,0,0],ph:0,day:{},lang:'auto',tr:1,qg:2,qp:1,qz:26,qr:0,fr:{},me:'',rem:{m:[0,420],e:[0,30],w:[0,1260],b:[1,10],p:[1,15],d:[0,600],h:[0,120]},wk:{a:{},l:0,r:0}};
+const S0=JSON.parse(JSON.stringify(S));
 try{Object.assign(S,JSON.parse(localStorage.getItem('salah')||'{}'))}catch{}
 // Older versions always stored Cairo and the Egyptian method, chosen or not; both now come from the place itself.
 if(S.v<2){if(S.method==='egypt')S.method='auto';if(S.city==='القاهرة')S.city='auto';S.v=2}
@@ -1341,7 +1343,8 @@ let SL;const loadSr=()=>SL??=getJs('sira.js').catch(()=>{SL=null;throw 0});
 const adg=n=>String(n).replace(/[0-9]/g,d=>'٠١٢٣٤٥٦٧٨٩'[+d]);
 async function sira(){try{await loadSr()}catch{$('sira').innerHTML='<p>'+_t("تعذّر فتح القسم. حاول مرة أخرى.","This section did not open. Try again.")+'</p>';return}
   if(!$('sira').firstChild)$('sira').innerHTML=SR.map(g=>`<section><h2>${EN?g[1]:g[0]}</h2>`+g[2].map(e=>`<details class="card"><summary>${esc(e[0])}</summary><p class="hd" dir="rtl" lang="ar">${esc(e[3])}</p><p class="note">${_t("رواه ","Narrated by ")}${EN?(e[1]==='البخاري'?'Bukhari':'Muslim')+' '+e[2]:e[1]+' '+adg(e[2])}</p></details>`).join('')+`</section>`).join('')}
-$('srS').oninput=()=>{const q=$('srS').value.trim();let tot=0;for(const sec of $('sira').children){let any=0;for(const d of sec.querySelectorAll('details')){const hit=!q||d.textContent.includes(q);d.hidden=!hit;any+=hit}sec.hidden=!any;tot+=any}$('srN').hidden=tot>0};
+const srN=t=>qn(t.replace(/[٠-٩]/g,c=>c.charCodeAt()-1632)).toLowerCase();
+$('srS').oninput=()=>{const q=srN($('srS').value);let tot=0;for(const sec of $('sira').children){let any=0;for(const d of sec.querySelectorAll('details')){const hit=!q||(d._q??=srN(d.textContent)).includes(q);d.hidden=!hit;any+=hit}sec.hidden=!any;tot+=any}$('srN').hidden=tot>0};
 $('srS').placeholder=_t("ابحث في السيرة","Search the biography");$('srS').setAttribute('aria-label',$('srS').placeholder);$('srN').textContent=_t("لا يوجد حدث بهذه الكلمة.","Nothing matches.");
 $('toSira').onclick=()=>{location.hash='#sira'};
 // Pillars. [name, name en, hadith, meaning, source, source en, [name, name en, note, note en, ayah, place, meaning, place en]].
@@ -1378,9 +1381,18 @@ function qindex(){
   const sura=i=>row(pageOf(i+1,1),num(i+1),QD.N[i][0],(EN?QE.N[i][1]+'. ':'')+(QD.N[i][1]?_t("مكية","Makkan"):_t("مدنية","Madinan"))+_t("، ",", ")+ayN(QD.T[i].length),(i+1)+':1');
   if(!q){$('qL').innerHTML=qmode==='s'?QD.N.map((_,i)=>sura(i)).join(''):QD.J.map((x,i)=>row(x[2],num(i+1),_t("الجزء ","Juz ")+num(i+1),_t("من سورة ","From Surah ")+QD.N[x[0]-1][0]+_t("، آية ",", verse ")+num(x[1]),x[0]+':'+x[1])).join('');return}
   if(/^\d+$/.test(q)){$('qL').innerHTML=+q>=1&&+q<=604?row(+q,num(+q),_t("صفحة ","page ")+num(+q),_t("سورة ","Surah ")+QD.N[QD.P[q-1][0]-1][0]):_t("<p>الصفحات من ١ إلى ٦٠٤.</p>","<p>Pages run from 1 to 604.</p>");return}
+  // A place typed out: page 50, juz 3, 2:255, a surah's name with a verse number, or a verse known by its own name.
+  const V=(i,k)=>`<button data-p="${pageOf(i+1,k+1)}" data-h="${i+1}:${k+1}"><span><span class="res">${QD.T[i][k]}</span><small>${QD.N[i][0]}${_t("، آية ",", verse ")}${num(k+1)}</small></span></button>`,set=h=>{$('qL').innerHTML=h};
+  let g=q.match(/^(?:صفحه|ص\.|page|p\.?) ?(\d+)$/i);if(g){const n=+g[1];set(n>=1&&n<=604?row(n,num(n),_t("صفحة ","page ")+num(n),_t("سورة ","Surah ")+QD.N[QD.P[n-1][0]-1][0]):_t("<p>الصفحات من ١ إلى ٦٠٤.</p>","<p>Pages run from 1 to 604.</p>"));return}
+  g=q.match(/^(?:الجزء|جزء|juz'?) ?(\d+)$/i);if(g){const x=QD.J[g[1]-1];set(x?row(x[2],num(+g[1]),_t("الجزء ","Juz ")+num(+g[1]),_t("من سورة ","From Surah ")+QD.N[x[0]-1][0]+_t("، آية ",", verse ")+num(x[1]),x[0]+':'+x[1]):_t("<p>الأجزاء من ١ إلى ٣٠.</p>","<p>Juz run from 1 to 30.</p>"));return}
+  const flatS=t=>/[a-z]/i.test(t)?t.toLowerCase().replace(/[^a-z]/g,''):t.replace(/^ال/,'').replace(/ /g,'');let at=-1,ay=0;
+  if(g=q.match(/^(\d+) ?[:\/] ?(\d+)$/)){at=g[1]-1;ay=+g[2]}
+  else if(g=q.match(/^(?:سوره |surah? )?(.*?[^\d\s:،,])[\s:،,]+(?:(?:ايه|الايه|verse|ayah?) ?)?(\d+)$/i)){const w=flatS(g[1]);at=QD.N.findIndex(x=>flatS(qn(x[2]||x[0]))===w||EN&&flatS(x[0])===w);ay=+g[2]}
+  if(at>=0||/^\d+ ?[:\/] ?\d+$/.test(q)){const a=QD.T[at];set(!a?_t("<p>السور من ١ إلى ١١٤.</p>","<p>Surahs run from 1 to 114.</p>"):ay>=1&&ay<=a.length?V(at,ay-1):sura(at)+`<p class="note">${_t("آخر آية في هذه السورة رقمها ","The last verse of this surah is number ")+num(a.length)}</p>`);return}
+  const fam=[[/^(ايه )?ال?كرسي$|^(ayat(ul| al)?[- ]?kursi|throne verse)$/i,2,255],[/^ايه (ال)?(دين|مداينه)$/,2,282],[/^ايه (ال)?نور$/,24,35],[/^(خواتيم|اواخر|خواتم) (سوره )?البقره$/,2,285],[/^(ال)?معوذ(ات|تين|تان)$/,113,1]].filter(x=>x[0].test(q)).map(x=>V(x[1]-1,x[2]-1)).join('');
   const nm=q.replace(/^سوره /,''),lat=/[a-z]/i.test(q),ez=t=>t.toLowerCase().replace(/[^a-z]/g,''),su=QD.N.map((x,i)=>(lat?EN&&ez(q)&&(ez(x[0]).includes(ez(q.replace(/^surah? /i,'')))||ez(QE.N[i][1]).includes(ez(q))):qn(x[2]||x[0]).replace(/^ال/,'').includes(nm.replace(/^ال/,'')))?sura(i):'').join('');
-  let c=0,out='';if(lat){if(EN&&q.length>2)QE.T.forEach((a,i)=>a.forEach((t,k)=>{if(t.toLowerCase().includes(q.toLowerCase())&&++c<=60)out+=`<button data-p="${pageOf(i+1,k+1)}" data-h="${i+1}:${k+1}"><span>${t}<small>${QD.N[i][0]} ${i+1}:${k+1}</small></span></button>`}))}else if(q.length>2){qnorm??=QD.Q.map(a=>a.map(qn));qnorm.forEach((a,i)=>a.forEach((t,k)=>{if(t.includes(q)&&++c<=60)out+=`<button data-p="${pageOf(i+1,k+1)}" data-h="${i+1}:${k+1}"><span><span class="res">${QD.T[i][k]}</span><small>${QD.N[i][0]}${_t("، آية ",", verse ")}${num(k+1)}</small></span></button>`}))}
-  $('qL').innerHTML=su+(c?`<p class="note">${EN&&c===1?'1 result in the verses':num(c)+_t(" نتيجة في الآيات"," results in the verses")}${c>60?_t("، هذه أول ٦٠",", showing the first 60"):''}</p>`+out:'')||_t("<p>لا توجد نتيجة. جرّب كلمة أخرى أو جزءًا منها.</p>","<p>No results. Try another word, or part of it.</p>")}
+  let c=0,out='';if(lat){if(EN&&q.length>2)QE.T.forEach((a,i)=>a.forEach((t,k)=>{if(t.toLowerCase().includes(q.toLowerCase())&&++c<=60)out+=`<button data-p="${pageOf(i+1,k+1)}" data-h="${i+1}:${k+1}"><span>${t}<small>${QD.N[i][0]} ${i+1}:${k+1}</small></span></button>`}))}else if(q.length>2){qnorm??=QD.Q.map(a=>a.map(qn));qnorm.forEach((a,i)=>a.forEach((t,k)=>{if(t.includes(q)&&++c<=60)out+=V(i,k)}))}
+  $('qL').innerHTML=fam+su+(c?`<p class="note">${EN&&c===1?'1 result in the verses':num(c)+_t(" نتيجة في الآيات"," results in the verses")}${c>60?_t("، هذه أول ٦٠",", showing the first 60"):''}</p>`+out:'')||_t("<p>لا توجد نتيجة. جرّب كلمة أخرى أو جزءًا منها.</p>","<p>No results. Try another word, or part of it.</p>")}
 const TJ=[['a',_t("مد لازم، ٦ حركات","Necessary madd, 6 counts"),'#b3003c,#ff7d9c'],['b',_t("مد واجب أو جائز، ٤ أو ٥","Obligatory or allowed madd, 4 or 5"),'#d6247f,#ff8fc8'],['c',_t("مد عارض، ٢ أو ٤ أو ٦","Madd before a stop, 2, 4 or 6"),'#c96100,#ffab5e'],['d',_t("مد طبيعي، حركتان","Natural madd, 2 counts"),'#957000,#e8c65a'],['e',_t("غنّة وإخفاء وإقلاب","Ghunnah, ikhfa, iqlab"),'#0b8a45,#6fdc9c'],['f',_t("قلقلة","Qalqalah"),'#1670c4,#7fc0ff'],['g',_t("لا يُنطق أو مدغم","Silent or merged"),'#8b979d,#8296a0']];
 $('qLg').innerHTML=TJ.map(x=>`<span style="--c:light-dark(${x[2]})">${x[1]}</span>`).join('');
 const TJok=!!(window.CSS?.highlights&&window.Highlight),qprint=()=>!S.qf&&!S.tf&&!(EN&&S.tr),qv=k=>document.querySelectorAll(`#qX [data-v="${k}"]`);
@@ -1544,7 +1556,7 @@ document.addEventListener('click',e=>{if(e.target.closest('[data-share]'))shareT
 $('toC').onclick=()=>{location.hash='#chat'};$('toI').onclick=()=>{location.hash='#iffa'};
 $('toQ2').onclick=()=>{location.hash='#qibla'};
 // The chat. Messages are kept on the phone and on our server for 90 days; the key below is the only thing that ties them to this phone.
-const CHAT='https://hayat-almuslim.drelkahlot.workers.dev',VER='3.9';
+const CHAT='https://hayat-almuslim.drelkahlot.workers.dev',VER='3.10';
 // Not inside Claude, and not from a page on this computer unless the chat server is here too, so trials never count as users.
 const LIVE=!/claude/.test(location.host)&&(location.hostname!=='localhost'||/localhost/.test(CHAT));
 const chat=(()=>{
@@ -1584,6 +1596,41 @@ const chat=(()=>{
     document.addEventListener('visibilitychange',()=>{if(!document.hidden&&D.m.length&&(open||Date.now()-last>6e4)){pull();look()}});
     dots();if(D.m.length)setTimeout(pull,2500)}
   return{show(v){open=on&&v;clearTimeout(timer);if(v&&!on){location.replace('#more');return}if(!open)return;draw();fit();look();if(D.m.length)end();if(D.k&&D.m.length)pull();tick()}}})();
+// A backup file: everything kept in S, and nothing of the messages or the statistics. What comes back is checked before it replaces anything.
+(()=>{const T=$('bkT'),B=window.Native,obj=x=>!!x&&typeof x==='object'&&!Array.isArray(x),DAY=/^\d{4}-\d\d-\d\d$/;let got=null;
+  const idle=_t("ملف فيه صلواتك وأذكارك ونقاطك وإعداداتك، ومعها اسمك ومكانك إن سجّلتهما. احفظه عندك لتسترجعه على هاتف جديد. لا يُرسل إلينا.","A file with your prayers, adhkar, points and settings, and your name and place if you set them. Keep it to restore on a new phone. It is not sent to us.");
+  const tell=(t,ask)=>{T.textContent=t;$('bkQ').hidden=!ask;if(!ask)got=null};
+  document.querySelector('#bk .lab').textContent=_t("النسخة الاحتياطية","Backup");$('bkS').textContent=_t("احفظ نسخة","Save a backup");$('bkR').textContent=_t("استرجع نسخة","Restore a backup");$('bkY').textContent=_t("استرجعها","Restore it");$('bkN').textContent=_t("إلغاء","Cancel");tell(idle);
+  const tidy=(x,n=0)=>typeof x==='string'?x.replace(/[<>]/g,'').slice(0,500):Array.isArray(x)?x.map(y=>tidy(y,n+1)):obj(x)&&n<8?Object.fromEntries(Object.entries(x).filter(([k])=>!/[<>"]|^__proto__$/.test(k)).map(([k,y])=>[k,tidy(y,n+1)])):typeof x==='number'||typeof x==='boolean'?x:null;
+  const nums=a=>Array.isArray(a)&&a.every(Number.isFinite),pick=(o,f)=>Object.fromEntries(Object.entries(o).filter(([k,v])=>f(k,v)));
+  const place=a=>Array.isArray(a)&&Number.isFinite(a[2])&&Number.isFinite(a[3]);
+  const more={zk:obj,pl:a=>{try{new Intl.DateTimeFormat('en',{timeZone:a[4]});return place(a)&&typeof a[4]==='string'}catch{return false}},nm:place};for(const k of['tf','tj','qf','tg'])more[k]=Number.isFinite;
+  function read(text){const f=JSON.parse(text);if(!obj(f)||f.app!=='hayat-almuslim'||!obj(f.data))throw 0;const d=tidy(f.data),o=JSON.parse(JSON.stringify(S0));
+    for(const k in S0){const v=d[k],w=S0[k];if(v===undefined||v===null)continue;
+      if(k==='lat'||k==='lng'){if(v!==''&&Math.abs(+v)<=(k==='lat'?90:180))o[k]=+v}
+      else if(k==='asr'){if(['auto',1,2,'1','2'].includes(v))o.asr=v}
+      else if(k==='al'){if(nums(v))o.al=v.filter(i=>[0,2,3,4,5].includes(i))}
+      else if(Array.isArray(w)){if(nums(v)&&v.length>=w.length)o[k]=v}
+      else if(k==='log')o.log=obj(v)?pick(v,(a,b)=>DAY.test(a)&&nums(b)):{};
+      else if(k==='day')o.day=obj(v)?pick(v,(a,b)=>DAY.test(a)&&obj(b)):{};
+      else if(k==='fr')o.fr=obj(v)?pick(v,(a,b)=>obj(b)&&Number.isFinite(b.p)):{};
+      else if(k==='rem'){if(obj(v))for(const r in w)if(nums(v[r])&&v[r].length===2)o.rem[r]=v[r]}
+      else if(k==='wk'){if(obj(v)&&obj(v.a))o.wk={a:pick(v.a,(a,b)=>/^[0-5]$/.test(a)&&Number.isFinite(b)),l:+v.l||0,r:+v.r||0}}
+      else if(k==='dh'){if(obj(v))o.dh=v}
+      else if(typeof v===typeof w||typeof w!=='string'&&typeof v!=='string'&&typeof v!=='object')o[k]=v}
+    for(const k in more)if(d[k]!=null&&more[k](d[k]))o[k]=d[k];
+    o.qp=Math.min(604,Math.max(1,o.qp|0));o.qr=RC[o.qr]?o.qr:0;o.ph=PH[o.ph]?o.ph:0;return{o,at:f.at}}
+  const load=t=>{try{got=read(t)}catch{tell(_t("هذا الملف ليس نسخة احتياطية من التطبيق. لم يتغيّر شيء.","This file is not a backup of this app. Nothing was changed."));return}
+    const n=new Set([...Object.keys(got.o.log),...Object.keys(got.o.day)]).size,w=new Date(got.at);
+    tell((isNaN(w)?_t("نسخة","A backup"):_t("نسخة بتاريخ ","A backup from ")+w.toLocaleDateString(LOC,{day:'numeric',month:'long',year:'numeric'}))+_t("، عدد الأيام المسجّلة فيها: ",", days recorded in it: ")+num(n)+_t(". ستحلّ محل كل ما هو مسجّل الآن على هذا الجهاز.",". It will replace everything recorded on this device now."),1)};
+  $('bkS').onclick=()=>{const t=JSON.stringify({app:'hayat-almuslim',v:1,at:new Date().toISOString(),data:S}),name='hayat-almuslim-'+iso(todayD())+'.json';
+    if(B?.backup){B.backup(name,t);return}
+    const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'application/json'}));a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),6e4);tell(_t("نُزّل الملف: ","File downloaded: ")+name)};
+  $('bkR').onclick=()=>{if(B?.restore)B.restore();else{$('bkF').value='';$('bkF').click()}};
+  $('bkF').onchange=async e=>{const f=e.target.files[0];if(f)load(f.size>5e6?'':await f.text())};
+  $('bkN').onclick=()=>tell(idle);
+  $('bkY').onclick=()=>{if(!got)return;const o=got.o;for(const k in S)delete S[k];Object.assign(S,o);save();location.reload()};
+  window.nativeBackup=(ok,t)=>{if(t!=null)load(t);else tell(ok?_t("حُفظت النسخة في المكان الذي اخترته.","The backup was saved where you chose."):_t("لم تُحفظ النسخة أو تعذّرت قراءتها. حاول مرة أخرى.","The backup was not saved, or could not be read. Try again."))}})();
 // Usage totals. The phone itself remembers whether this is its first open today, this week or this month; no number that could identify it is ever sent.
 const stat=(()=>{
   const on=CHAT&&LIVE;let D,away=0;try{D=JSON.parse(localStorage.getItem('stat'))}catch{}
